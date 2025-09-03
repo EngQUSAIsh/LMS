@@ -1,0 +1,278 @@
+/* =========================================================
+   NAVBAR THEME + CENTERED MENU + CLEAN DROPDOWN HOVER
+   Load AFTER Bootstrap so these rules override defaults.
+   ========================================================= */
+
+/* ------------------------------
+   1) THEME VARIABLES (names unchanged)
+   ------------------------------ */
+:root{
+  --navHeight: 84px;                         /* total bar height */
+  --navBackgroundcolor: #fff;                 /* navbar background */
+  --linkcolor: #1a2d62;                       /* main link/brand/icon color */
+  --link-wcolor: #41536b;                     /* softer text (dropdown items) */
+  --highlighcolor: #29cf96;                   /* accent green (login pill, badges) */
+  --hoverColor: #2eca7f;                      /* link text color on hover */
+  --hoverBackground: rgba(255,255,255,.35);   /* chip bg for "open"/active nav */
+  --bs-tertiary-bg-rgb: #fff;                 /* left as-is (not required) */
+}
+
+/* If you use a 54px top header strip, keep content from hiding under fixed bars */
+body{ padding-top: calc(54px + var(--navHeight)); }
+
+/* ------------------------------
+   2) BAR WRAPPER (fixed)
+   ------------------------------ */
+#navigation.navbar,
+#navigation.fixed-top,
+.navbar.site-navigation{
+  position: fixed;
+  inset-block-start: 54px;                    /* sits below your top strip */
+  z-index: 1030;
+  min-height: var(--navHeight);
+  width: 100%;
+  background: var(--navBackgroundcolor, #fff);
+  border-bottom: 1px solid rgba(31,42,68,.06);
+  padding: 10px 0 20px;
+}
+
+/* ------------------------------
+   3) INNER LAYOUT
+   ------------------------------ */
+#navigation .container,
+.navbar.site-navigation .container{
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ------------------------------
+   4) BRAND (left)
+   ------------------------------ */
+.navbar .navbar-brand{
+  font-weight: 800;
+  color: var(--linkcolor);
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+.navbar .navbar-brand:hover{ color: var(--linkcolor); }
+
+.navbar .navbar-brand img{
+  height: 52.5px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+/* ------------------------------
+   5) CENTER THE MENU — DESKTOP ONLY (>=992px)
+   ------------------------------ */
+@media (min-width: 992px){
+  .navbar .navbar-collapse{
+    flex: 1 1 auto;                          /* fills middle column */
+    display: flex !important;                /* allow centering at desktop */
+  }
+  .navbar .navbar-nav{
+    margin: 0 auto;                          /* centers UL horizontally */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    padding-right: 32px;
+  }
+  .navbar .nav-link{
+    padding: 24px 12px 26px;                 /* tall links only on desktop */
+  }
+}
+
+/* ------------------------------
+   6) TOP-LEVEL LINKS (shared styles)
+   ------------------------------ */
+.navbar .nav-link{
+  color: var(--linkcolor);
+  font-weight: 700;
+  border-radius: 12px;
+  line-height: 1;
+  text-decoration: none;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link:focus{
+  color: var(--hoverColor);
+  background: transparent;
+}
+.navbar .nav-link.show{
+  color: var(--linkcolor);
+  background: var(--hoverBackground);
+}
+
+/* caret next to items with dropdown */
+.navbar .dropdown-toggle::after{
+  content: "▾";
+  border: none;
+  margin-inline-start: 7px;
+  font-size: .85em;
+  vertical-align: baseline;
+  position: relative;
+  top: 1px;
+}
+
+/* ------------------------------
+   7) DROPDOWN PANEL
+   ------------------------------ */
+.navbar .dropdown-menu{
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(31,42,68,.15);
+  padding: 10px;
+  min-width: 180px;
+  background: #fff;
+}
+.navbar .dropdown-menu .dropdown-item{
+  color: var(--link-wcolor);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+  transition: .2s ease;
+}
+.navbar .dropdown-menu .dropdown-item:hover,
+.navbar .dropdown-menu .dropdown-item:focus{
+  background-color: #2eca7f !important;
+  color: #fff !important;
+}
+.navbar .dropdown-menu .dropdown-item.active,
+.navbar .dropdown-menu .dropdown-item:active{
+  background-color: rgba(160,163,168,.08) !important;
+  color: var(--linkcolor) !important;
+}
+
+/* ------------------------------
+   8) OPEN DROPDOWNS ON HOVER (desktop)
+   ------------------------------ */
+@media (min-width: 992px){
+  .navbar .dropdown:hover > .dropdown-menu,
+  .navbar .dropdown:focus-within > .dropdown-menu{
+    display: block;
+    margin-top: 0;
+  }
+}
+
+/* ------------------------------
+   9) RIGHT-SIDE ACTIONS
+   ------------------------------ */
+.nav-actions{
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nav-actions .icon-btn{
+  display: inline-flex;
+  width: 36px; height: 36px;
+  border-radius: 999px;
+  align-items: center; justify-content: center;
+  color: var(--linkcolor);
+  background: transparent;
+  border: 0;
+}
+.nav-actions .icon-btn:hover{ background: var(--hoverBackground); }
+
+.nav-actions .cart-wrap{ position: relative; }
+.nav-actions .cart-badge{
+  position: absolute;
+  top: -6px; right: -8px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--highlighcolor);
+  color: #fff;
+  font-size: 12px; font-weight: 800;
+  display: grid; place-items: center;
+}
+
+/* login & sign-up pills */
+.navbar .btn-login{
+  background: var(--highlighcolor);
+  color: #fff;
+  border: 0;
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+.navbar .btn-login:hover{
+  color: #fff;
+  background-color: #1a2d62;
+}
+.navbar .btn-signup{
+  background: #fff;
+  color: var(--linkcolor);
+  border: 2px solid rgba(31,42,68,.12);
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+.navbar .btn-signup:hover{ border-color: rgba(31,42,68,.35); }
+
+/* ========================================================
+   10) MOBILE FIX PACK (<= 991.98px)
+   ======================================================== */
+@media (max-width: 991.98px){
+
+  /* Let Bootstrap control visibility:
+     - .collapse (hidden)   -> display: none
+     - .collapse.show (open)-> display: block */
+  #navigation .navbar-collapse{ display: none; }
+  #navigation .navbar-collapse.show{ display: block; }
+
+  /* Stack menu items vertically inside the opened drawer */
+  #navigation .navbar-nav{
+    margin: 0;
+    padding: 4px 0 12px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #navigation .nav-link{
+    padding: 12px 0;               /* comfy tap targets */
+    border-radius: 8px;
+  }
+
+  /* Render dropdown menus inline (not floating) */
+  #navigation .dropdown-menu{
+    position: static;
+    float: none;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    background: transparent;
+    padding: 0 0 0 16px;           /* indent submenu items */
+    min-width: 0;
+    border-radius: 10px;
+  }
+
+  /* Actions row under the links */
+  #navigation .nav-actions{
+    width: 100%;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(31,42,68,.08);
+    display: grid;
+    grid-template-columns: auto auto 1fr 1fr; /* icons + two pills */
+    gap: 12px;
+    align-items: center;
+  }
+  #navigation .icon-btn{ width: 42px; height: 42px; }
+
+  /* full-width buttons in the drawer */
+  #navigation .btn-login,
+  #navigation .btn-signup{
+    width: 100%;
+    padding: 12px 18px;
+  }
+
+  /* tighten the bar + shrink logo on small screens */
+  #navigation.navbar{ padding: 8px 0 12px; }
+  #navigation .navbar-brand img{ height: 38px; }
+}

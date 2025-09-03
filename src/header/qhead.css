@@ -1,0 +1,70 @@
+/* Shared variables (one place only) */
+:root{
+  --topHeaderH: 54px;   /* height of the small top strip */
+  --navHeight: 84px;    /* height of the Bootstrap navbar */
+}
+
+/* Top strip */
+.headq{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topHeaderH);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #262626;
+  color: #fff;
+  z-index: 2001; /* higher than the navbar (~1030) */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brand link (use this class in JSX) */
+.headq__brand{
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #fff;
+}
+.headq__brand img{
+  height: 18px;
+  width: auto;
+}
+
+/* “Buy now” pill */
+.buy1{
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 10px;
+  color: #fff;
+  font: 700 16px/1 "Helvetica Neue", Arial, sans-serif;
+  background: #82b440;
+  border: 1px solid #5a982d;
+  box-shadow: 0 2px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.15);
+  cursor: pointer;
+  transition: filter .15s ease, transform .05s ease;
+}
+.buy1:active{
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+/* Make the navbar sit UNDER this strip */
+#navigation.navbar,
+#navigation.fixed-top,
+.navbar.site-navigation{
+  top: var(--topHeaderH);
+}
+
+/* Prevent page content from hiding under both fixed bars */
+body{
+  padding-top: calc(var(--topHeaderH) + var(--navHeight));
+}
+
+/* Mobile tweaks */
+@media (max-width: 576px){
+  :root{ --topHeaderH: 44px; }     /* shorter top strip on phones */
+  .headq{ padding: 0 10px; }
+  .headq__brand img{ height: 14px; }
+  .buy1{ padding: 8px 16px; font-size: 14px; }
+}
